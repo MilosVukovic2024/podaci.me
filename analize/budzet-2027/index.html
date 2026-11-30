@@ -976,7 +976,7 @@ const OFF='Vaše pitanje nema veze sa budžetom';
 const dlg=$('cdlg'),log=$('clog'),inp=$('cq'),note=$('cnote');
 let sample=null,ready=false,canTools=false,turns=[],ctl=null,busy=false,ctx='';
 (window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).then(async s=>{
-  ready=true;if(!s){$('cbtn').hidden=true;$('chint').textContent='Šta budžet znači, u deset tačaka.';if(dlg.open)dlg.close();return}
+  ready=true;if(!s){const a=document.createElement('a');a.className='btn pri';a.id='cbtn';a.href='https://claude.ai/artifact/Rdi393qbbNc6dYd7k6UETP';a.target='_blank';a.rel='noopener';a.textContent='Pričaj sa budžetom ↗';$('cbtn').replaceWith(a);$('chint').textContent='Razgovor se otvara u Claude-u, uz prijavu. Ili pročitajte šta budžet znači, u deset tačaka.';if(dlg.open)dlg.close();return}
   sample=s;try{canTools=!!(await s.limits()).tools}catch(e){}
 });
 const ERR={not_granted:'Razgovor nije dozvoljen za ovu stranicu.',sampling_disabled:'Claude nije dostupan za ovaj nalog.',rate_limited:'Previše pitanja odjednom. Sačekajte malo, pa pokušajte ponovo.',session_expired:'Prijava je istekla. Prijavite se ponovo.',refused:'Na ovo pitanje nema odgovora. Preformulišite ga.',empty_completion:'Odgovor je prazan. Postavite kraće pitanje.',prompt_too_large:'Razgovor je predug. Zatvorite ga i počnite novi.'};
